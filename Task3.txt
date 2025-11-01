@@ -1,0 +1,51 @@
+?? Task 3 – Fetch Data from an API Using JavaScript
+?? Objective
+Learn how to work with external APIs to fetch real-time data and display it dynamically on a webpage using JavaScript.
+?? Goal
+The main goal of this task is to understand how JavaScript can communicate with external data sources (APIs) and update web content dynamically. This helps in building websites that display real-time information, such as weather data, jokes, news, or quotes.
+?? Technologies Used
+HTML5 – for structuring the webpage.
+CSS3 – for styling and layout.
+JavaScript (ES6) – for fetching and displaying API data dynamically.
+?? Task Description
+This project demonstrates how to use JavaScript’s fetch() method to get data from a public API.
+The example uses the JokeAPI, which returns random jokes in JSON format.
+When the user clicks the “Get a Joke” button, a new joke is fetched and displayed on the page instantly.
+?? Learning Outcomes
+After completing this task, you will be able to:
+Use the fetch() function to request data from a public API.
+Handle asynchronous operations using async/await.
+Parse JSON data and manipulate the DOM dynamically.
+Manage user interaction with JavaScript event listeners.
+?? Code Overview
+HTML
+Defines a section with a button and a placeholder for the fetched data.
+<h2>??? Fetch a Random Joke</h2>
+<button id="getJoke">Get a Joke</button>
+<p id="joke"></p>
+JavaScript
+Handles the API request and updates the webpage with the response.
+document.getElementById('getJoke').addEventListener('click', async () => {
+  const jokeEl = document.getElementById('joke');
+  jokeEl.textContent = "Loading...";
+  try {
+    const res = await fetch("https://v2.jokeapi.dev/joke/Any?type=single");
+    const data = await res.json();
+    jokeEl.textContent = data.joke;
+  } catch (error) {
+    jokeEl.textContent = "Failed to fetch joke. Please try again.";
+  }
+});
+How to Run
+Copy the full HTML, CSS, and JavaScript code into a single .html file (for example, task3.html).
+Open the file in any modern web browser.
+Click the “Get a Joke” button to fetch a random joke from the API.
+?? Expected Output
+When you open the page, you see a title, button, and an empty area for the joke.
+When you click “Get a Joke”, the page displays a random joke from the API.
+Each click fetches a new joke.
+?? Future Enhancements
+Display more details (like joke category or type).
+Add loading animations while fetching data.
+Integrate other APIs such as weather or quote APIs.
+Allow multiple jokes to appear in a list.
